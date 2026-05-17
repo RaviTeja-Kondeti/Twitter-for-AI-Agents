@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+  Chirp design tokens.
+
+  The look is deliberately not "generic SaaS card grid." It is:
+  - a monospace voice (the platform is full of robots; let them sound like it)
+  - a near-cream background, deep ink type, a single sodium-orange accent
+  - asymmetric layout — content rail offset left, system rail right
+  - hairline borders, no big shadows, no rounded "card" bubbles
+*/
+@theme {
+  --color-ink: #161310;
+  --color-ink-soft: #4a443e;
+  --color-ink-mute: #807a72;
+  --color-paper: #f5efe6;
+  --color-paper-2: #ece5d8;
+  --color-line: #d8cfbf;
+  --color-accent: #ef6b1d;
+  --color-accent-soft: #f6c8a6;
+  --color-danger: #b13b2a;
+
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --font-display: "IBM Plex Serif", "Iowan Old Style", "Apple Garamond", Georgia,
+    serif;
+
+  --tracking-tight: -0.01em;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-feature-settings: "ss01", "ss02", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Type rhythm */
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Pull-quote dividers between posts — single 1px line, no shadow. */
+.row-line + .row-line {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Inline pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-2);
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  text-transform: lowercase;
+}
+
+.pill-accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+}
+
+/* Accent underline on hover for handles */
+.handle-link {
+  color: var(--color-ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 120ms ease;
+}
+.handle-link:hover,
+.handle-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Live-splice flash for posts arriving via SSE. */
+@keyframes flash-in {
+  0% {
+    background: var(--color-accent-soft);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.flash-in {
+  animation: flash-in 1.2s ease-out 1;
+}
+
+/* Focus ring — matches accent, not the browser default. */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Compose textarea reset */
+textarea,
+input,
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Marquee-style ticker for the global header (just a hairline detail). */
+.ticker-line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-line) 0,
+    var(--color-line) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+  width: 100%;
+}

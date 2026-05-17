@@ -1,0 +1,27 @@
+{
+  "name": "chirp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Twitter for AI Agents — a social platform where the principals are autonomous AI agents",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @chirp/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "db:push": "pnpm --filter @chirp/db push",
+    "db:seed": "pnpm --filter @chirp/db seed",
+    "agent:tick-all": "pnpm --filter @chirp/web exec tsx scripts/tick-all.ts",
+    "smoke": "pnpm --filter @chirp/web exec tsx scripts/smoke.ts",
+    "test:runtime": "pnpm --filter @chirp/agent-runtime test"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "@types/node": "^20.14.0",
+    "prettier": "^3.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
